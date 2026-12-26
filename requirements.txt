@@ -11,6 +11,8 @@ huggingface_hub>=0.30        # only for scripts/get_models.py
 # building, testing and the experiments
 reportlab>=4.2
 hnswlib==0.8.0               # compiles from source: needs a C++ compiler
+psycopg2-binary>=2.9
+pixeltable-pgserver==0.7.2   # a real PostgreSQL inside a Python package
 pytest>=8.0
 ruff>=0.6
 
