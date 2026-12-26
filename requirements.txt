@@ -16,4 +16,8 @@ pixeltable-pgserver==0.7.2   # a real PostgreSQL inside a Python package
 pytest>=8.0
 ruff>=0.6
 
+# only for scripts/langchain_version.py
+langchain-classic==1.1.0
+langchain-milvus==0.4.0
+
 # Without the ONNX model files the system falls back to: pip install sentence-transformers
