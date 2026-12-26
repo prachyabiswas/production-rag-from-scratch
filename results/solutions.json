@@ -1,0 +1,165 @@
+{
+ "c1": {
+  "flipped": 71,
+  "caught": 53,
+  "paraphrases": 10,
+  "false_alarms": 3,
+  "which": [
+   "A D-4 child is excluded.",
+   "Working is forbidden during the 60 days.",
+   "A typed name is rejected."
+  ]
+ },
+ "c2": {
+  "dev": {
+   "0.0": 0.5416666666666666,
+   "0.1": 0.6041666666666666,
+   "0.2": 0.625,
+   "0.3": 0.6666666666666666,
+   "0.4": 0.7083333333333334,
+   "0.5": 0.7083333333333334,
+   "0.6": 0.7708333333333334,
+   "0.7": 0.8125,
+   "0.8": 0.8125,
+   "0.9": 0.7708333333333334,
+   "1.0": 0.8125
+  },
+  "best": 1.0,
+  "test_best": 0.9375,
+  "test_equal": 0.8125,
+  "test_dense": 0.9375
+ },
+ "c3": {
+  "precision": [
+   0.6770833333333334,
+   0.6645833333333333
+  ],
+  "any_right_case": [
+   0.71875,
+   0.7916666666666666
+  ],
+  "gain_any": [
+   0.07291666666666667,
+   0.020833333333333332,
+   0.13541666666666666
+  ],
+  "gain_precision": [
+   -0.012500000000000002,
+   -0.052083333333333336,
+   0.025000000000000005
+  ]
+ },
+ "c5": {
+  "rows": [
+   [
+    "How much did Form N-210 cost in March 2021?",
+    20210315,
+    "right edition"
+   ],
+   [
+    "What was the fee for Form N-129E in 2023?",
+    20230615,
+    "right edition"
+   ],
+   [
+    "What did Form N-339 cost on 1 February 2024?",
+    20240201,
+    "right edition"
+   ],
+   [
+    "In August 2023, how long could a D-4 spouse keep working while a renewal was pending?",
+    20230815,
+    "right edition"
+   ],
+   [
+    "In 2025, was there an automatic extension for a D-4 spouse who renewed in time?",
+    20250615,
+    "right edition"
+   ],
+   [
+    "In 2021, did a future student need a bridge extension before the course began?",
+    null,
+    "asks the user"
+   ],
+   [
+    "In 2022, before July, was a person stranded by the border closure in lawful status?",
+    null,
+    "asks the user"
+   ],
+   [
+    "In 2020, could a worker return on an expired visa after a two-week trip next door?",
+    null,
+    "asks the user"
+   ],
+   [
+    "Under the 2020 rules, when could a W-1 worker start with a new employer?",
+    20200615,
+    "right edition"
+   ],
+   [
+    "In 2021, how were days abroad treated for the six-year limit?",
+    20210615,
+    "right edition"
+   ]
+  ],
+  "false_dates": 0,
+  "n_today": 164
+ },
+ "c4": [
+  [
+   "5.1",
+   "5.2",
+   "Who may use portability"
+  ],
+  [
+   "5.2",
+   "5.3",
+   "Starting work for the new employer"
+  ],
+  [
+   "5.3",
+   "5.4",
+   "If the new petition is denied"
+  ],
+  [
+   "5.4",
+   "5.5",
+   "Keeping the residence case when changing jobs"
+  ],
+  [
+   "5.5",
+   "5.6",
+   "Grace period after job loss"
+  ],
+  [
+   "10.1",
+   "10.2",
+   "Requests for evidence"
+  ],
+  [
+   "10.2",
+   "10.3",
+   "Notice of intent to deny"
+  ],
+  [
+   "10.3",
+   "10.4",
+   "Appeal to the Review Office"
+  ],
+  [
+   "10.4",
+   "10.5",
+   "Motions to reopen or reconsider"
+  ]
+ ],
+ "c6": {
+  "strict": [
+   47,
+   46
+  ],
+  "tolerant": [
+   48,
+   48
+  ]
+ }
+}
