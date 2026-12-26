@@ -1,7 +1,12 @@
 # the system
 numpy>=2.0
+onnxruntime==1.29.0
+tokenizers<1
+huggingface_hub>=0.30        # only for scripts/get_models.py
 
 # building, testing and the experiments
 reportlab>=4.2
 pytest>=8.0
 ruff>=0.6
+
+# Without the ONNX model files the system falls back to: pip install sentence-transformers
