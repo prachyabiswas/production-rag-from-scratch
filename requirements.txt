@@ -1,0 +1,7 @@
+# the system
+numpy>=2.0
+
+# building, testing and the experiments
+reportlab>=4.2
+pytest>=8.0
+ruff>=0.6

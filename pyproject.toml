@@ -1,0 +1,16 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 125
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+# short names, one-line helpers and imports after a path change are fine in teaching code
+ignore = ["E402", "E701", "E702", "E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E501"]                 # the experiments are written for wide screens
+"solutions/run_all.py" = ["E501"]
