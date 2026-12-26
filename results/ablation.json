@@ -1,0 +1,857 @@
+{
+ "n_questions": {
+  "plain": 96,
+  "identifier": 48,
+  "multi": 20,
+  "historical": 10,
+  "none": 15
+ },
+ "crowding": [
+  {
+   "cases": 50,
+   "law_share_top5": 0.8672413793103448,
+   "no_law_at_all": 0.0,
+   "no_case_at_all": 0.646551724137931
+  },
+  {
+   "cases": 150,
+   "law_share_top5": 0.753448275862069,
+   "no_law_at_all": 0.0,
+   "no_case_at_all": 0.3620689655172414
+  },
+  {
+   "cases": 300,
+   "law_share_top5": 0.6672413793103448,
+   "no_law_at_all": 0.017241379310344827,
+   "no_case_at_all": 0.27586206896551724
+  },
+  {
+   "cases": 600,
+   "law_share_top5": 0.5879310344827586,
+   "no_law_at_all": 0.017241379310344827,
+   "no_case_at_all": 0.21551724137931033
+  },
+  {
+   "cases": 1200,
+   "law_share_top5": 0.5258620689655172,
+   "no_law_at_all": 0.07758620689655173,
+   "no_case_at_all": 0.1724137931034483
+  },
+  {
+   "cases": 2400,
+   "law_share_top5": 0.4844827586206897,
+   "no_law_at_all": 0.10344827586206896,
+   "no_case_at_all": 0.1724137931034483
+  },
+  {
+   "cases": 4800,
+   "law_share_top5": 0.4482758620689655,
+   "no_law_at_all": 0.14655172413793102,
+   "no_case_at_all": 0.1724137931034483
+  }
+ ],
+ "version_crowding": {
+  "top1_superseded": 0.9270833333333334,
+  "distinct_rules_in_top5": 2.0416666666666665,
+  "right_and_current_top1": 0.041666666666666664,
+  "with_date_filter_top1": 0.6354166666666666
+ },
+ "law_search": {
+  "dense, clause text only": {
+   "plain": {
+    "hit1": 0.6041666666666666,
+    "hit3": 0.8229166666666666,
+    "mrr": 0.7214781746031745,
+    "hit1_ci": [
+     0.5104166666666666,
+     0.6979166666666666
+    ]
+   },
+   "identifier": {
+    "hit1": 0.020833333333333332,
+    "hit3": 0.08333333333333333,
+    "mrr": 0.0667824074074074,
+    "hit1_ci": [
+     0.0,
+     0.0625
+    ]
+   }
+  },
+  "dense, with breadcrumb": {
+   "plain": {
+    "hit1": 0.6354166666666666,
+    "hit3": 0.875,
+    "mrr": 0.7580729166666665,
+    "hit1_ci": [
+     0.5416666666666666,
+     0.7291666666666666
+    ]
+   },
+   "identifier": {
+    "hit1": 0.0625,
+    "hit3": 0.10416666666666667,
+    "mrr": 0.10553902116402115,
+    "hit1_ci": [
+     0.0,
+     0.14583333333333334
+    ]
+   }
+  },
+  "keyword (BM25), plain words": {
+   "plain": {
+    "hit1": 0.40625,
+    "hit3": 0.6354166666666666,
+    "mrr": 0.5317377645502646,
+    "hit1_ci": [
+     0.3125,
+     0.5
+    ]
+   },
+   "identifier": {
+    "hit1": 0.2708333333333333,
+    "hit3": 0.6666666666666666,
+    "mrr": 0.5251157407407407,
+    "hit1_ci": [
+     0.14583333333333334,
+     0.3958333333333333
+    ]
+   }
+  },
+  "keyword (BM25), identifier tokens": {
+   "plain": {
+    "hit1": 0.3958333333333333,
+    "hit3": 0.625,
+    "mrr": 0.5260085978835979,
+    "hit1_ci": [
+     0.3020833333333333,
+     0.4895833333333333
+    ]
+   },
+   "identifier": {
+    "hit1": 0.9375,
+    "hit3": 1.0,
+    "mrr": 0.96875,
+    "hit1_ci": [
+     0.8541666666666666,
+     1.0
+    ]
+   }
+  },
+  "hybrid (RRF)": {
+   "plain": {
+    "hit1": 0.6145833333333334,
+    "hit3": 0.7604166666666666,
+    "mrr": 0.722089947089947,
+    "hit1_ci": [
+     0.5208333333333334,
+     0.7083333333333334
+    ]
+   },
+   "identifier": {
+    "hit1": 0.25,
+    "hit3": 0.3541666666666667,
+    "mrr": 0.349578373015873,
+    "hit1_ci": [
+     0.125,
+     0.375
+    ]
+   }
+  },
+  "hybrid + reranker": {
+   "plain": {
+    "hit1": 0.6875,
+    "hit3": 0.8645833333333334,
+    "mrr": 0.7808283730158729,
+    "hit1_ci": [
+     0.59375,
+     0.78125
+    ]
+   },
+   "identifier": {
+    "hit1": 0.6875,
+    "hit3": 0.7708333333333334,
+    "mrr": 0.7291666666666666,
+    "hit1_ci": [
+     0.5416666666666666,
+     0.8125
+    ]
+   }
+  },
+  "full: lookup, hybrid, reranker": {
+   "plain": {
+    "hit1": 0.6875,
+    "hit3": 0.8645833333333334,
+    "mrr": 0.7808283730158729,
+    "hit1_ci": [
+     0.59375,
+     0.78125
+    ]
+   },
+   "identifier": {
+    "hit1": 1.0,
+    "hit3": 1.0,
+    "mrr": 1.0,
+    "hit1_ci": [
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "case_search": {
+  "topic search, dense": {
+   "precision": 0.4916666666666667,
+   "ndcg5": 0.5160437593409891,
+   "found": 0.49565972222222215,
+   "ndcg5_ci": [
+    0.43142371803926977,
+    0.6001125950516045
+   ]
+  },
+  "topic search, hybrid": {
+   "precision": 0.4875,
+   "ndcg5": 0.5128946736836437,
+   "found": 0.4920138888888889,
+   "ndcg5_ci": [
+    0.43364504528306425,
+    0.5918843005614597
+   ]
+  },
+  "current number only": {
+   "precision": 0.6197916666666667,
+   "ndcg5": 0.6254946130583589,
+   "found": 0.6142361111111111,
+   "ndcg5_ci": [
+    0.5353380139657423,
+    0.7126951797201544
+   ]
+  },
+  "all numbers, year ignored": {
+   "precision": 0.6354166666666666,
+   "ndcg5": 0.6461361338056381,
+   "found": 0.6418402777777777,
+   "ndcg5_ci": [
+    0.5536508393626239,
+    0.734780144258021
+   ]
+  },
+  "versioned lineage keys": {
+   "precision": 0.6895833333333333,
+   "ndcg5": 0.6897290235909846,
+   "found": 0.6895833333333333,
+   "ndcg5_ci": [
+    0.5959790235909846,
+    0.78125
+   ]
+  },
+  "gain_over_topic_hybrid": [
+   0.17683434990734093,
+   0.09081581063145848,
+   0.26377064190434185
+  ],
+  "gain_over_current_number": [
+   0.06423441053262581,
+   0.03237766756235185,
+   0.10133475665375197
+  ],
+  "gain_over_year_ignored": [
+   0.04359288978534661,
+   0.014930718669481658,
+   0.07866011353458245
+  ],
+  "moved": {
+   "n": 42,
+   "topic search, dense": 0.4540017627290509,
+   "topic search, hybrid": 0.5136232987215175,
+   "current number only": 0.5755654501571913,
+   "all numbers, year ignored": 0.6157281155991653,
+   "versioned lineage keys": 0.6904761904761905
+  },
+  "n": 96
+ },
+ "filtered_hnsw": {
+  "lookups": 48,
+  "lookups_empty": 3,
+  "case_recall_vs_exact": 0.9680851063829787
+ },
+ "systems": {
+  "rows": [
+   {
+    "system": "1  Tutorial RAG: one index, 100-word windows, top 8",
+    "law_complete": 0.40853658536585363,
+    "law_ci": [
+     0.3353658536585366,
+     0.4817073170731707
+    ],
+    "case_precision": 0.36102642276422764,
+    "case_ci": [
+     0.2992497822299651,
+     0.42588650551684093
+    ],
+    "tokens": 960.920731707317,
+    "law_plain": 0.5729166666666666,
+    "law_identifier": 0.125,
+    "law_multi": 0.3
+   },
+   {
+    "system": "2  + one chunk per clause",
+    "law_complete": 0.6341463414634146,
+    "law_ci": [
+     0.5609756097560976,
+     0.7073170731707317
+    ],
+    "case_precision": 0.3612877468060395,
+    "case_ci": [
+     0.29700166957026713,
+     0.42799905632984897
+    ],
+    "tokens": 718.140243902439,
+    "law_plain": 0.8541666666666666,
+    "law_identifier": 0.14583333333333334,
+    "law_multi": 0.75
+   },
+   {
+    "system": "3  + two collections, 3 laws and 5 cases",
+    "law_complete": 0.6036585365853658,
+    "law_ci": [
+     0.5304878048780488,
+     0.676829268292683
+    ],
+    "case_precision": 0.351219512195122,
+    "case_ci": [
+     0.2914634146341463,
+     0.41341463414634144
+    ],
+    "tokens": 753.9146341463414,
+    "law_plain": 0.875,
+    "law_identifier": 0.10416666666666667,
+    "law_multi": 0.5
+   },
+   {
+    "system": "4  + clause lookup, hybrid search, reranker",
+    "law_complete": 0.8780487804878049,
+    "law_ci": [
+     0.823170731707317,
+     0.926829268292683
+    ],
+    "case_precision": 0.351219512195122,
+    "case_ci": [
+     0.2914634146341463,
+     0.41341463414634144
+    ],
+    "tokens": 726.8719512195122,
+    "law_plain": 0.8645833333333334,
+    "law_identifier": 1.0,
+    "law_multi": 0.65
+   },
+   {
+    "system": "5  + parent section and cross-references",
+    "law_complete": 0.9207317073170732,
+    "law_ci": [
+     0.8780487804878049,
+     0.9573170731707317
+    ],
+    "case_precision": 0.351219512195122,
+    "case_ci": [
+     0.2914634146341463,
+     0.41341463414634144
+    ],
+    "tokens": 918.4268292682926,
+    "law_plain": 0.8854166666666666,
+    "law_identifier": 1.0,
+    "law_multi": 0.9
+   },
+   {
+    "system": "6  + cases linked by today's clause number",
+    "law_complete": 0.9207317073170732,
+    "law_ci": [
+     0.8780487804878049,
+     0.9573170731707317
+    ],
+    "case_precision": 0.7073170731707317,
+    "case_ci": [
+     0.6451219512195122,
+     0.7670731707317073
+    ],
+    "tokens": 923.2439024390244,
+    "law_plain": 0.8854166666666666,
+    "law_identifier": 1.0,
+    "law_multi": 0.9
+   },
+   {
+    "system": "7  + clause lineage (the full design)",
+    "law_complete": 0.9207317073170732,
+    "law_ci": [
+     0.8780487804878049,
+     0.9573170731707317
+    ],
+    "case_precision": 0.7853658536585366,
+    "case_ci": [
+     0.723170731707317,
+     0.8451219512195122
+    ],
+    "tokens": 924.3780487804878,
+    "law_plain": 0.8854166666666666,
+    "law_identifier": 1.0,
+    "law_multi": 0.9
+   }
+  ],
+  "n": 164,
+  "n_case": 164,
+  "gain_law": [
+   0.5121951219512195,
+   0.42073170731707316,
+   0.5975609756097561
+  ],
+  "gain_case": [
+   0.424339430894309,
+   0.3466456155632984,
+   0.5016149462833913
+  ]
+ },
+ "abstention": {
+  "auc": 0.7183908045977011,
+  "n_yes": 116,
+  "n_no": 15,
+  "table": [
+   {
+    "threshold": -9.0,
+    "answered_when_it_should": 0.9224137931034483,
+    "refused_when_it_should": 0.3333333333333333
+   },
+   {
+    "threshold": -7.0,
+    "answered_when_it_should": 0.8362068965517241,
+    "refused_when_it_should": 0.4666666666666667
+   },
+   {
+    "threshold": -5.0,
+    "answered_when_it_should": 0.7155172413793104,
+    "refused_when_it_should": 0.4666666666666667
+   },
+   {
+    "threshold": -3.0,
+    "answered_when_it_should": 0.5603448275862069,
+    "refused_when_it_should": 0.7333333333333333
+   },
+   {
+    "threshold": -1.0,
+    "answered_when_it_should": 0.4482758620689655,
+    "refused_when_it_should": 0.8
+   },
+   {
+    "threshold": 1.0,
+    "answered_when_it_should": 0.23275862068965517,
+    "refused_when_it_should": 0.9333333333333333
+   }
+  ],
+  "median_yes": -2.1215405464172363,
+  "median_no": -4.561163902282715,
+  "yes": [
+   4.26,
+   -0.3,
+   3.69,
+   2.22,
+   -3.83,
+   0.94,
+   2.24,
+   4.05,
+   0.99,
+   6.96,
+   -8.59,
+   -1.24,
+   -3.7,
+   -6.1,
+   -4.97,
+   -2.77,
+   1.35,
+   -7.27,
+   2.16,
+   -1.07,
+   -2.33,
+   -0.23,
+   4.01,
+   -0.78,
+   5.89,
+   -3.77,
+   -3.24,
+   3.8,
+   -2.09,
+   -2.93,
+   -6.39,
+   -10.63,
+   -10.03,
+   -11.28,
+   -5.18,
+   -3.68,
+   0.2,
+   -3.61,
+   -0.46,
+   -0.65,
+   -3.63,
+   -1.34,
+   0.02,
+   -3.05,
+   -8.99,
+   -6.06,
+   2.98,
+   0.05,
+   -0.21,
+   -3.8,
+   -9.18,
+   0.47,
+   -8.28,
+   0.17,
+   -4.82,
+   0.57,
+   -0.32,
+   4.23,
+   0.08,
+   -6.3,
+   -2.16,
+   -4.28,
+   -10.29,
+   -5.36,
+   -8.82,
+   -3.11,
+   -0.27,
+   -0.47,
+   -8.97,
+   -7.08,
+   -10.6,
+   -6.42,
+   -5.41,
+   0.65,
+   -9.23,
+   4.86,
+   -6.02,
+   -0.87,
+   -6.74,
+   1.12,
+   -2.53,
+   -1.63,
+   -6.85,
+   1.3,
+   -3.89,
+   -0.78,
+   -7.56,
+   -2.53,
+   -2.52,
+   -4.06,
+   -10.0,
+   -1.16,
+   -3.76,
+   -7.58,
+   -9.61,
+   -6.11,
+   3.85,
+   2.6,
+   7.09,
+   2.0,
+   -3.55,
+   1.81,
+   5.47,
+   6.05,
+   -7.17,
+   0.24,
+   -5.61,
+   3.86,
+   2.33,
+   4.78,
+   -3.07,
+   -0.18,
+   -0.03,
+   -0.91,
+   1.09,
+   -6.7
+  ],
+  "no": [
+   -0.27,
+   -4.47,
+   -2.61,
+   -4.56,
+   -8.3,
+   -11.16,
+   -7.36,
+   -0.3,
+   -9.58,
+   -9.91,
+   -11.27,
+   -4.12,
+   -10.11,
+   3.56,
+   -4.54
+  ]
+ },
+ "historical": {
+  "n": 10,
+  "today_filter_fact": 0.3,
+  "as_of_filter_fact": 1.0,
+  "as_of_right_version": 1.0
+ },
+ "propose_lineage": {
+  "pairs": 137,
+  "accuracy": 0.9927007299270073,
+  "auto_share": 0.948905109489051,
+  "auto_accuracy": 1.0,
+  "for_human": [
+   [
+    "2020:2.3",
+    "gone?",
+    0.56,
+    0.07,
+    true
+   ],
+   [
+    "2020:3.1",
+    "2022:3.1",
+    0.83,
+    0.68,
+    true
+   ],
+   [
+    "2020:9.1",
+    "2022:9.1",
+    0.89,
+    0.61,
+    true
+   ],
+   [
+    "2020:9.2",
+    "gone?",
+    0.65,
+    0.65,
+    false
+   ],
+   [
+    "2022:7.1",
+    "2024:7.1",
+    0.96,
+    0.79,
+    true
+   ],
+   [
+    "2022:8.5",
+    "gone?",
+    0.67,
+    0.42,
+    true
+   ],
+   [
+    "2024:1.5",
+    "2026:1.5",
+    0.92,
+    0.39,
+    true
+   ]
+  ]
+ },
+ "rescue": {
+  "n": 96,
+  "right_clause": 0.6875,
+  "right_section": 0.7708333333333334,
+  "examples": [
+   [
+    "What paperwork does a dependent spouse send in to get the work card?",
+    "2026:1.1",
+    "2026:1.2"
+   ],
+   [
+    "Which form and supporting documents are needed for a spouse's work card?",
+    "2026:1.5",
+    "2026:1.2"
+   ],
+   [
+    "Once the spouse has the card, is she tied to one company?",
+    "2026:1.4",
+    "2026:1.3"
+   ],
+   [
+    "I am here as a visitor. Can I become a student without flying home first?",
+    "2026:2.3",
+    "2026:2.1"
+   ],
+   [
+    "The transfer was refused after I had already joined. What now?",
+    "2026:5.2",
+    "2026:5.4"
+   ],
+   [
+    "Can I go back to my old company if the new sponsor's filing fails?",
+    "2026:5.6",
+    "2026:5.4"
+   ],
+   [
+    "Which filing date counts for the residence waiting list?",
+    "2026:6.3",
+    "2026:6.1"
+   ],
+   [
+    "Where do I check whether my place in the residence line has come up?",
+    "2026:6.1",
+    "2026:6.3"
+   ]
+  ]
+ },
+ "bakeoff": {
+  "all-MiniLM-L6-v2": {
+   "dev": {
+    "hit1": 0.5625,
+    "hit3": 0.8125,
+    "mrr": 0.698087231968811,
+    "hit1_rerank": 0.6875,
+    "hit3_rerank": 0.8125
+   },
+   "test": {
+    "hit1": 0.7083333333333334,
+    "hit3": 0.9375,
+    "mrr": 0.8234375000000002,
+    "hit1_rerank": 0.7291666666666666,
+    "hit3_rerank": 0.9166666666666666
+   }
+  },
+  "bge-small-en-v1.5 (int8)": {
+   "dev": {
+    "hit1": 0.6875,
+    "hit3": 0.8958333333333334,
+    "mrr": 0.7859623015873017,
+    "hit1_rerank": 0.6875,
+    "hit3_rerank": 0.8125
+   },
+   "test": {
+    "hit1": 0.8333333333333334,
+    "hit3": 0.9375,
+    "mrr": 0.8760636253842775,
+    "hit1_rerank": 0.75,
+    "hit3_rerank": 0.9375
+   }
+  },
+  "n_dev": 48,
+  "n_test": 48
+ },
+ "verifier": {
+  "clean_answers": 105,
+  "false_alarms": 0,
+  "caught": {
+   "invented source id": {
+    "n": 105,
+    "caught": 105
+   },
+   "right words, wrong source": {
+    "n": 105,
+    "caught": 105
+   },
+   "quote changed by one word": {
+    "n": 105,
+    "caught": 105
+   },
+   "number changed in the claim": {
+    "n": 79,
+    "caught": 79
+   },
+   "meaning reversed (a 'not' added)": {
+    "n": 97,
+    "caught": 0
+   }
+  }
+ },
+ "link_scope": {
+  "winner only": {
+   "precision": 0.6895833333333333,
+   "keys": 3.7916666666666665
+  },
+  "winner and its references": {
+   "precision": 0.6895833333333333,
+   "keys": 4.041666666666667
+  },
+  "whole section and references": {
+   "precision": 0.5375,
+   "keys": 19.53125
+  }
+ },
+ "upgrade": {
+  "MiniLM, hybrid, reranker": {
+   "law_complete": 0.9207317073170732,
+   "law_ci": [
+    0.8780487804878049,
+    0.9573170731707317
+   ],
+   "case_precision": 0.7853658536585366,
+   "case_ci": [
+    0.723170731707317,
+    0.8451219512195122
+   ],
+   "law_test": 0.9166666666666666,
+   "case_test": 0.7166666666666667,
+   "n_test": 48
+  },
+  "bge-small, dense only": {
+   "law_complete": 0.9451219512195121,
+   "law_ci": [
+    0.9085365853658537,
+    0.975609756097561
+   ],
+   "case_precision": 0.8121951219512195,
+   "case_ci": [
+    0.7560975609756098,
+    0.8658536585365854
+   ],
+   "law_test": 0.9791666666666666,
+   "case_test": 0.7875,
+   "n_test": 48
+  },
+  "bge-small, hybrid, reranker": {
+   "law_complete": 0.926829268292683,
+   "law_ci": [
+    0.8841463414634146,
+    0.9634146341463414
+   ],
+   "case_precision": 0.7914634146341464,
+   "case_ci": [
+    0.7292682926829268,
+    0.8500000000000001
+   ],
+   "law_test": 0.9166666666666666,
+   "case_test": 0.7166666666666667,
+   "n_test": 48
+  },
+  "gain_law": [
+   0.024390243902439025,
+   -0.018292682926829267,
+   0.06707317073170732
+  ],
+  "gain_case": [
+   0.026829268292682923,
+   -0.024390243902439025,
+   0.07926829268292683
+  ]
+ },
+ "planner": {
+  "n": 20,
+  "one search, 3 clauses": {
+   "complete": 0.65,
+   "clauses": 3.0,
+   "searches": 1.0
+  },
+  "planner, 2 clauses per search": {
+   "complete": 0.75,
+   "clauses": 3.4,
+   "searches": 2.55
+  },
+  "planner, 3 clauses per search": {
+   "complete": 0.8,
+   "clauses": 5.0,
+   "searches": 2.55
+  },
+  "one search, 5 clauses": {
+   "complete": 0.85,
+   "clauses": 5.0,
+   "searches": 1.0
+  },
+  "one search, parent section and references": {
+   "complete": 0.9,
+   "clauses": 5.9,
+   "searches": 1.0
+  }
+ }
+}
