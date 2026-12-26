@@ -1,5 +1,7 @@
 # the system
 numpy>=2.0
+pymilvus==3.0.7
+milvus-lite==3.2.2
 onnxruntime==1.29.0
 tokenizers<1
 huggingface_hub>=0.30        # only for scripts/get_models.py
