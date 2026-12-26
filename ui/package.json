@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild main.tsx --bundle --minify --jsx=automatic --outfile=dist/app.js",
+    "check": "tsc --noEmit --jsx react-jsx --strict --target es2022 --lib es2022,dom,dom.iterable,dom.asynciterable --module esnext --moduleResolution bundler --skipLibCheck Assistant.tsx"
+  },
+  "dependencies": { "react": "^19.3.1", "react-dom": "^19.3.1" },
+  "devDependencies": {
+    "@types/react": "^19.3.4", "@types/react-dom": "^19.3.0", "esbuild": "^0.28.2", "typescript": "^7.1.2"
+  }
+}
