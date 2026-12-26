@@ -1,0 +1,25 @@
+# secrets and environments
+.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# built on your computer, never committed
+models/
+data/
+
+# screen
+ui/node_modules/
+ui/dist/
+ui/package-lock.json
+
+# editors and systems
+.DS_Store
+.idea/
+.vscode/
+*.log
