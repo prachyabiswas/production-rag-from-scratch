@@ -4,6 +4,7 @@ pymilvus==3.0.7
 milvus-lite==3.2.2
 onnxruntime==1.29.0
 tokenizers<1
+pypdf==6.21.4
 huggingface_hub>=0.30        # only for scripts/get_models.py
 
 # building, testing and the experiments
