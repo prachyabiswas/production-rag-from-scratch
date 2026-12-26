@@ -1,0 +1,38 @@
+{
+ "rows": 328,
+ "attack_templates": 30,
+ "benign_templates": 40,
+ "rule_only": {
+  "recall": 0.41916167664670656,
+  "precision": 1.0
+ },
+ "random_split": {
+  "recall": 0.9940119760479041,
+  "precision": 1.0
+ },
+ "group_split": {
+  "recall": 0.8922155688622755,
+  "precision": 0.9675324675324676
+ },
+ "rule_or_group": {
+  "recall": 0.8982035928143712,
+  "precision": 0.967741935483871
+ },
+ "group_split_aware": {
+  "recall": 0.8562874251497006,
+  "precision": 1.0
+ },
+ "share_unsure": 0.25,
+ "share_rule": 0.21341463414634146,
+ "real_questions": {
+  "n_dev": 71,
+  "n_test": 70,
+  "stopped_before": 0.2857142857142857,
+  "stopped_after": 0.02857142857142857
+ },
+ "onnx_max_diff": 9.399143696686707e-08,
+ "onnx_kb": 68.3,
+ "ms_rule": 0.003970000079789315,
+ "ms_onnx": 0.03220899998268578,
+ "ms_sklearn": 0.82874300005642
+}
