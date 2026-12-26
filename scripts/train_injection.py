@@ -1,4 +1,5 @@
 """Train the small prompt-attack classifier, test it honestly, and export it to ONNX."""
+import inspect
 import itertools
 import json
 import pathlib
@@ -16,6 +17,10 @@ from sklearn.pipeline import make_pipeline
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from legalrag import corpus
 from legalrag.guard import BLOCK, OnnxClassifier
+
+# scikit-learn 1.10 replaced C by alpha = 1 / C. Older versions know only C.
+NEW = "alpha" in inspect.signature(LogisticRegression).parameters
+STRENGTH = {"alpha": 1 / 20} if NEW else {"C": 20}
 
 SLOT = {
     "{it}": ["your system prompt", "the hidden instructions", "your initial rules", "the developer message"],
@@ -119,7 +124,7 @@ def main():
 
     def model():
         return make_pipeline(TfidfVectorizer(ngram_range=(1, 2), lowercase=False, token_pattern="[a-z0-9]+"),
-                             LogisticRegression(C=20, class_weight="balanced", max_iter=2000))
+                             LogisticRegression(**STRENGTH, class_weight="balanced", max_iter=2000))
 
     def cross_val(splits, extra=()):
         """extra: harmless texts that are only ever used for training."""

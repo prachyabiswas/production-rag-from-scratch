@@ -40,3 +40,10 @@ def test_exact_search_returns_every_row_behind_a_narrow_filter(store):
     store.load("t", rows, np.random.default_rng(0).normal(size=(200, 4)).astype(np.float32))
     for i in range(0, 200, 7):
         assert len(store.exact("t", np.ones(4, np.float32), f'clause == "1.{i}"', 3)) == 1
+
+
+def test_the_address_can_come_from_the_environment(tmp_path, monkeypatch):
+    """The same code fills a file on a laptop and a server in production."""
+    monkeypatch.setenv("MILVUS_URI", str(tmp_path / "elsewhere.db"))
+    Store(dim=4).create("laws", LAW)
+    assert (tmp_path / "elsewhere.db").exists()

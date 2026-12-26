@@ -1,4 +1,6 @@
 """Milvus: one database, two collections, each with a dense and a keyword index."""
+import os
+
 import numpy as np
 from pymilvus import (AnnSearchRequest, DataType, Function, FunctionType, MilvusClient,
                       RRFRanker)
@@ -20,8 +22,9 @@ CASE = [("name", DataType.VARCHAR, {"max_length": 200}),
 
 
 class Store:
-    def __init__(self, uri="data/legal.db", dim=384):
-        self.db, self.dim = MilvusClient(uri), dim   # a file, or http://milvus:19530
+    def __init__(self, uri=None, dim=384):           # a file, or http://localhost:19530
+        uri = uri or os.getenv("MILVUS_URI") or "data/legal.db"
+        self.db, self.dim = MilvusClient(uri), dim
         for name in self.db.list_collections():      # only loaded ones can be searched
             self.db.load_collection(name)
 

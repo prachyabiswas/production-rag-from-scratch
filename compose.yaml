@@ -1,35 +1,38 @@
-# Local copy of production. MILVUS_TAG must match the major version of pymilvus.
+# A local copy of production: Milvus, PostgreSQL and the API. The settings come from .env.
+# Chapter 19 has the commands, and the workflow "stack" runs them on a clean machine.
 services:
-  etcd:
-    image: quay.io/coreos/etcd:v3.5.18
-    command: etcd -advertise-client-urls=http://etcd:2379 -listen-client-urls=http://0.0.0.0:2379 --data-dir=/etcd
-    volumes: ["etcd:/etcd"]
-  minio:
-    image: minio/minio
-    command: server /data
-    environment: {MINIO_ROOT_USER: minioadmin, MINIO_ROOT_PASSWORD: "${MINIO_PASSWORD:?set it}"}
-    volumes: ["minio:/data"]
   milvus:
-    image: "milvusdb/milvus:${MILVUS_TAG:?set it}"
+    image: milvusdb/milvus:v3.0.1            # the same major version as pymilvus
     command: ["milvus", "run", "standalone"]
-    environment:
-      ETCD_ENDPOINTS: etcd:2379
-      MINIO_ADDRESS: minio:9000
-      MINIO_SECRET_ACCESS_KEY: "${MINIO_PASSWORD}"
+    environment:                             # the small form: everything in one container, files on disk
+      DEPLOY_MODE: STANDALONE
+      ETCD_USE_EMBED: "true"
+      ETCD_DATA_DIR: /var/lib/milvus/etcd
+      COMMON_STORAGETYPE: local
+    ports: ["127.0.0.1:19530:19530"]         # only for this computer, to fill the index
     volumes: ["milvus:/var/lib/milvus"]
-    depends_on: [etcd, minio]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 5s
+      start_period: 120s
   postgres:
     image: postgres:16
-    environment: {POSTGRES_DB: legal, POSTGRES_PASSWORD: "${PG_PASSWORD:?set it}"}
+    environment: {POSTGRES_DB: legal, POSTGRES_PASSWORD: "${PG_PASSWORD:?set it in .env}"}
     volumes: ["pg:/var/lib/postgresql/data", "./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "legal"]
+      interval: 5s
+      start_period: 60s
   api:
     build: .
-    ports: ["8000:8000"]
+    ports: ["127.0.0.1:8000:8000"]
     environment:
       MILVUS_URI: http://milvus:19530
-      API_TOKEN: "${API_TOKEN:?set it}"
+      API_TOKEN: "${API_TOKEN:?set it in .env}"
       LLM_BASE_URL: "${LLM_BASE_URL:-}"
       LLM_MODEL: "${LLM_MODEL:-}"
       LLM_API_KEY: "${LLM_API_KEY:-}"
-    depends_on: [milvus, postgres]
-volumes: {etcd: {}, minio: {}, milvus: {}, pg: {}}
+    depends_on:                              # "started" is not "ready", so wait for the health check
+      milvus: {condition: service_healthy}
+      postgres: {condition: service_healthy}
+volumes: {milvus: {}, pg: {}}

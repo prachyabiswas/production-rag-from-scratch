@@ -29,7 +29,7 @@ These are four remote job advertisements for people who build RAG systems, read 
 | Answers that are grounded and cited | x | | x | | 13 | A checker, and the lie that it cannot catch |
 | Guardrails, and a clear border between model and code | x | | x | x | 14, 22 | Tests for every “may not” |
 | Agents with tools | x | x | x | | 21 | A measured reason for or against one |
-| Containers and delivery pipelines | | x | | x | 19 | A Dockerfile, tests that run on every push |
+| Containers and delivery pipelines | | x | | x | 19 | Tests on every push, and containers that an automatic check starts and asks |
 | Serving open models yourself, isolation between clients | | x | | x | 22 to 25 | The story script, the key table, the sizing sum |
 | Logs that survive an audit | x | | | | 20, 25 | A log that proves and forgets |
 | Explaining it to people who are not engineers | | x | x | | 27 | A two-page proposal |

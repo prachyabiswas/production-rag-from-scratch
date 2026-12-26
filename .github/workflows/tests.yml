@@ -1,0 +1,57 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]        # the oldest one that the README promises, and a new one
+    env:
+      EMBED_DIR: models/minilm
+      RERANK_DIR: models/reranker
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Programs for scanned and hostile PDFs
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr
+      - run: pip install -r requirements.txt
+      - run: ruff check .
+      - uses: actions/cache@v6
+        with:
+          path: models
+          key: models-${{ hashFiles('scripts/get_models.py') }}
+      - name: Get the three small models
+        run: test -f models/bge/model.onnx || python scripts/get_models.py
+      - name: Build the index and the guard
+        run: |
+          python scripts/build_index.py
+          python scripts/train_injection.py
+      - run: python -m pytest
+      - name: Release gate
+        run: python scripts/gate.py
+
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ui
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm install
+      - run: npm run check
+      - run: npm run build

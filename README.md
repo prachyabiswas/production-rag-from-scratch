@@ -72,6 +72,8 @@ curl -N localhost:8080/ask -H "Authorization: Bearer $API_TOKEN" \
 
 Without a language model, the system answers with the first sentence of the best clause, word for word. To get written answers, set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` to any server that speaks the OpenAI chat format, in the cloud or on your own computer. [`.env.example`](.env.example) lists all settings.
 
+**With containers.** [Chapter 19](docs/19_deployment.md#the-container) starts Milvus as a server, PostgreSQL and the API with Docker, and runs the same release gate against them.
+
 **See the screen.** You need Node.js for this step.
 
 ```bash
@@ -94,6 +96,7 @@ python scripts/demo_server.py ui/dist       # then open http://localhost:8011
 | [`solutions/`](solutions) | Solutions to the code problems |
 | [`results/`](results) | The raw numbers behind the text |
 | [`ui/`](ui) | The React screen |
+| [`.github/workflows/`](.github/workflows) | Two automatic checks on a clean machine: tests and gate on every push, and the whole stack in containers |
 
 ## If you are looking for a remote job
 
@@ -103,7 +106,6 @@ Start with [what remote jobs ask for](docs/28_what_remote_jobs_ask_for.md): four
 
 - **Written answers of a language model.** Only the search, the checks and the rules were measured. The connection to a model was tested with a stand-in server that checks the format.
 - **The GLiNER finder** in `guard.py`. The code follows its public interface, but the model was not run.
-- **The Docker files.** They were read and checked, but no image was built.
 - **Speeds on a real graphics card.** Chapter 23 calculates with other people's measurements and says so.
 
 ## Related

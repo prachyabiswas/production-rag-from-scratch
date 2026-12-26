@@ -1,0 +1,73 @@
+name: stack
+
+# Builds the image, starts the local copy of production, fills it and asks it.
+# It takes several minutes, so it runs only when one of its parts has changed, or by hand.
+on:
+  push:
+    paths:
+      - .github/workflows/stack.yml
+      - .dockerignore
+      - .env.example
+      - Dockerfile
+      - compose.yaml
+      - requirements-api.txt
+      - db/schema.sql
+      - legalrag/*.py
+      - scripts/build_index.py
+      - scripts/gate.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EMBED_DIR: models/minilm
+      RERANK_DIR: models/reranker
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v6
+        with:
+          path: models
+          key: models-${{ hashFiles('scripts/get_models.py') }}
+      - name: Get the three small models
+        run: test -f models/bge/model.onnx || python scripts/get_models.py
+      - name: The files that go into the image
+        run: |
+          python scripts/build_index.py
+          python scripts/train_injection.py
+      - name: Settings for this test
+        run: sed -E 's/^(API_TOKEN|PG_PASSWORD)=$/\1=only-for-this-test/' .env.example > .env
+      - name: Build and start
+        run: docker compose up --build --wait --wait-timeout 420
+      - name: Fill the index of the server
+        run: MILVUS_URI=http://localhost:19530 python scripts/build_index.py
+      - name: The release gate, against the server
+        run: MILVUS_URI=http://localhost:19530 python scripts/gate.py
+      - name: Ask the API one question
+        run: |
+          curl -sSfN localhost:8000/ask -H "Authorization: Bearer only-for-this-test" \
+            -H "Content-Type: application/json" \
+            -d '{"question": "What does clause 5.3 of the Manual say?", "as_of": "2026-12-25"}' | tee answer.txt
+          grep -q '"status": "answered"' answer.txt
+      - name: Without a token there is no answer
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/ask \
+            -H "Content-Type: application/json" -d '{"question": "Who are you?"}')
+          test "$code" = 401
+      - name: The tables of the system of record are there
+        run: docker compose exec -T postgres psql -U postgres -d legal -c '\dt' | tee /dev/stderr | grep -q clause_lineage
+      - name: What the containers said
+        if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --tail 80

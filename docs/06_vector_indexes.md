@@ -112,8 +112,9 @@ CASE = [("name", DataType.VARCHAR, {"max_length": 200}),
         ("treatment", DataType.VARCHAR, {"max_length": 32})]
 
 class Store:  # shown in part
-    def __init__(self, uri="data/legal.db", dim=384):
-        self.db, self.dim = MilvusClient(uri), dim   # a file, or http://milvus:19530
+    def __init__(self, uri=None, dim=384):           # a file, or http://localhost:19530
+        uri = uri or os.getenv("MILVUS_URI") or "data/legal.db"
+        self.db, self.dim = MilvusClient(uri), dim
         for name in self.db.list_collections():      # only loaded ones can be searched
             self.db.load_collection(name)
 

@@ -1,4 +1,6 @@
-"""PDF -> clauses -> chunks -> vectors -> Milvus. Run this first."""
+"""PDF -> clauses -> chunks -> vectors -> Milvus. Run this first.
+
+The index goes into the file data/legal.db, or to the server that MILVUS_URI names."""
 import json
 import pathlib
 import sys
@@ -29,7 +31,7 @@ def main(n_cases=600):
         parents |= p; laws += kids
     cases = corpus.make_cases(n_cases)
     rows = chunk.build_case_chunks(cases, corpus.edition_on)
-    embed, store = Embedder(), Store(str(DATA / "legal.db"))
+    embed, store = Embedder(), Store()
     store.create("laws", LAW); store.load("laws", laws, embed([r["text"] for r in laws]))
     store.create("cases", CASE); store.load("cases", rows, embed([r["text"] for r in rows]))
     (DATA / "parents.json").write_text(json.dumps(parents, indent=1))

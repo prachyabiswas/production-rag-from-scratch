@@ -24,11 +24,10 @@ def build_pipeline():
     from .pipeline import Pipeline
     from .retrieve import Retriever
     from .store import Store
-    store = Store(os.getenv("MILVUS_URI", "data/legal.db"))
     lineage = Lineage(json.load(open("data/lineage.json")))
-    retriever = Retriever(store, Embedder(), Reranker(), lineage)
+    retriever = Retriever(Store(), Embedder(), Reranker(), lineage)
     llm = ChatModel() if os.getenv("LLM_BASE_URL") else QuoteOnly()
-    versions = {"prompt": "3", "model": os.getenv("LLM_MODEL", "quote-only"),
+    versions = {"prompt": "3", "model": os.getenv("LLM_MODEL") or "quote-only",
                 "index": os.getenv("INDEX_VERSION", "v7")}
     return Pipeline(retriever, json.load(open("data/parents.json")), llm,
                     count=lambda s: int(len(s.split()) * 1.4),    # better: your tokenizer

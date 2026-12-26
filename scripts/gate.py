@@ -32,7 +32,7 @@ def token_counter():
 def measure():
     parents = json.load(open("data/parents.json"))
     truth = json.load(open("data/cases_truth.json"))
-    search = Retriever(Store("data/legal.db"), Embedder(), Reranker(),
+    search = Retriever(Store(), Embedder(), Reranker(),
                        Lineage(json.load(open("data/lineage.json"))))
     count = token_counter()
     law, case, past = [], [], []

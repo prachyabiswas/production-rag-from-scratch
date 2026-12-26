@@ -9,6 +9,6 @@ ENV EMBED_DIR=/app/models/minilm RERANK_DIR=/app/models/reranker
 RUN useradd --system --no-create-home app
 USER app
 EXPOSE 8000
-HEALTHCHECK --interval=15s CMD python -c \
+HEALTHCHECK --interval=15s --start-period=60s CMD python -c \
   "import urllib.request as u; u.urlopen('http://localhost:8000/health')"
 CMD ["uvicorn", "legalrag.api:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -29,7 +29,7 @@ For a few hundred thousand chunks, ask whether you need Milvus at all. PostgreSQ
 
 ## The container
 
-[`Dockerfile`](../Dockerfile): Small image, no compiler, no root user.
+[`Dockerfile`](../Dockerfile): No compiler, no root user, and the models are inside.
 
 <!-- from: Dockerfile -->
 ```dockerfile
@@ -44,14 +44,30 @@ ENV EMBED_DIR=/app/models/minilm RERANK_DIR=/app/models/reranker
 RUN useradd --system --no-create-home app
 USER app
 EXPOSE 8000
-HEALTHCHECK --interval=15s CMD python -c \
+HEALTHCHECK --interval=15s --start-period=60s CMD python -c \
   "import urllib.request as u; u.urlopen('http://localhost:8000/health')"
 CMD ["uvicorn", "legalrag.api:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
 Two habits prevent most incidents. **Pin every version**, because a new release of a search library can change results without an error. And **ship the models inside the image** or from your own storage. A container that downloads its model at start-up does not start on the day when the model site is down.
 
-A local copy of production, with Milvus, PostgreSQL and the API, starts with one command from [`compose.yaml`](../compose.yaml).
+A local copy of production, with Milvus, PostgreSQL and the API, is described in [`compose.yaml`](../compose.yaml). Get the models, build the index and train the guard first, as the [README](../README.md#try-it) shows. Then:
+
+```bash
+cp .env.example .env                    # choose a token and a password
+docker compose up --build --wait        # returns when all three are healthy
+export MILVUS_URI=http://localhost:19530
+python scripts/build_index.py           # the server starts empty, so fill it
+python scripts/gate.py                  # the same questions, now against the server
+```
+
+> [!NOTE]
+> **Measured.** The release gate gave the same numbers with a file on one computer and with the Milvus server in its container: law completeness 92%, case precision 79%.
+
+PostgreSQL starts with the empty tables of `db/schema.sql`. Filling them is a good exercise, and `scripts/check_sql.py` shows every insert.
+
+> [!WARNING]
+> **Common mistake.** “We read the file, and it looks right.” The first version of this one had been read, and it did not start: one of its images had disappeared from the public registry. Two more faults waited behind that one. The API did not wait until the database was ready, and no script could fill the server. Now the workflow [`stack.yml`](../.github/workflows/stack.yml) starts everything on a clean machine and asks a question.
 
 ## Replace the index without downtime
 
@@ -59,7 +75,7 @@ New clauses, a new chunker and a new embedding model all need a new index. Never
 
 ![Rebuild beside the live index, then move the alias](images/blue_green.svg)
 
-*The API always asks for `laws_live`. Only the meaning of this name changes.*
+*In production the API asks for `laws_live`. Only the meaning of this name changes.*
 
 [`legalrag/store.py`](../legalrag/store.py): One call moves the live name. A test proves that searches follow it.
 
