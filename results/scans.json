@@ -1,0 +1,49 @@
+{
+ "clauses": 48,
+ "rows": [
+  {
+   "source": "text layer of the PDF",
+   "readable_median": 0.9551282051282052,
+   "readable_worst": 0.9330783938814532,
+   "clauses_found": 48,
+   "text_exact": 48,
+   "validator_messages": 0
+  },
+  {
+   "source": "good scan, 200 dpi",
+   "readable_median": 0.9551282051282052,
+   "readable_worst": 0.9330783938814532,
+   "clauses_found": 47,
+   "text_exact": 46,
+   "validator_messages": 1,
+   "sample": "year before a new six-year period can begin, unless clause 3.3 or clause 3.4 applies. Clause 3.2 Recapturing days spent abroad Whole"
+  },
+  {
+   "source": "office scan, 100 dpi",
+   "readable_median": 0.9089068825910931,
+   "readable_worst": 0.8765652951699463,
+   "clauses_found": 30,
+   "text_exact": 2,
+   "validator_messages": 26,
+   "sample": "worker must Jeave for one full year before a new six-year period can begin, unless clause 3.3 or clause 3.4 applies. Clause"
+  },
+  {
+   "source": "fax, 72 dpi",
+   "readable_median": 0.8210332103321033,
+   "readable_worst": 0.8074534161490683,
+   "clauses_found": 1,
+   "text_exact": 0,
+   "validator_messages": 44,
+   "sample": "begis, uniess clause 3.3 ar ciatise 3.4 applies = tae IE Rs as SE iris tater petition by fisting each inp ant"
+  },
+  {
+   "source": "bad fax, 60 dpi",
+   "readable_median": 0.8059149722735675,
+   "readable_worst": 0.7611464968152867,
+   "clauses_found": 0,
+   "text_exact": 0,
+   "validator_messages": 122,
+   "sample": "cue 8.5.06 Clase T4 applies OY Se Oo Akola trey eps bupside Noetisidik de not couie Bnvkead ve sis yeoes. The yveirken."
+  }
+ ]
+}
