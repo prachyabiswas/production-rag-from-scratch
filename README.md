@@ -1,6 +1,7 @@
 # Production RAG from scratch
 
 
+
 [![tests](https://github.com/prachyabiswas/production-rag-from-scratch/actions/workflows/tests.yml/badge.svg)](https://github.com/prachyabiswas/production-rag-from-scratch/actions/workflows/tests.yml)
 
 Learn to build a RAG system that a real client can use: from “what is an embedding” to evaluation, access control and a server that runs without the internet. 31 chapters, one working system, and a script or a source behind every number.
